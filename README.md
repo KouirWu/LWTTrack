@@ -1,6 +1,6 @@
 # LWTTrack
 
-LWTTrack is a cross-modal single-object tracker. Its L224 teacher uses the **Tri-State Reliability-Guided Temporal Prior (TriRTP)** and **Frequency-Cued Prompting (FCP)**. **Reliability-Weighted Response–Attention Distillation (RW-RAD)** transfers the teacher's knowledge to the B224 student.
+LWTTrack is a cross-modal single-object tracker. Its teacher uses the **Tri-State Reliability-Guided Temporal Prior (TriRTP)** and **Frequency-Cued Prompting (FCP)**. **Reliability-Weighted Response–Attention Distillation (RW-RAD)** transfers the teacher's knowledge to the student.
 
 The training configurations use `MODEL.TRIRTP`, `MODEL.FCP`, and `RW_RAD` for the three methods. This release includes the main training and evaluation workflows for CMOTB.
 
@@ -16,7 +16,7 @@ python -m pip install -r requirements.txt
 export PYTHONPATH="$PWD"
 ```
 
-## Data and checkpoints
+## Data
 
 The CMOTB-Easy root should contain `train.txt`, `test.txt`, and `dataset/RGBNIR/`.
 
@@ -26,16 +26,6 @@ python tracking/create_default_local_file.py --workspace_dir . --data_dir ./data
 ```
 
 The setup command writes the two Git-ignored `local.py` files. Rerun it after changing the dataset paths.
-
-
-| Purpose | Expected checkpoint |
-|---|---|
-| Initialize L224 teacher | `checkpoints/train/lwttrack/l224_backbone/LWTTrack_ep0180.pth.tar` |
-| Initialize B224 student | `checkpoints/train/lwttrack/b224_backbone/LWTTrack_ep0180.pth.tar` |
-| Train student from the LWTTrack teacher | `checkpoints/train/lwttrack/lwttrack_teacher/LWTTrack_best.pth.tar` |
-| Evaluate the distilled B224 student | `checkpoints/train/lwttrack/lwttrack_student/LWTTrack_Student_best.pth.tar` |
-
-Place the iTPN backbone weights referenced by your configuration in `pretrained/itpn/`. The [upstream setup guide](https://github.com/chenxin-dlut/SUTrack#train-sutrack) lists their download locations. The training commands below produce the LWTTrack checkpoints.
 
 ## Train
 
@@ -57,5 +47,6 @@ python tracking/test_cmotb.py lwttrack lwttrack_student --dataset_name cmotb
 
 Use `lwttrack_teacher` in the same command to evaluate the teacher.
 
-## Acknowledgements
+## License
+
 See the [MIT license notice](LICENSE.txt).
