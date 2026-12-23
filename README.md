@@ -27,7 +27,6 @@ python tracking/create_default_local_file.py --workspace_dir . --data_dir ./data
 
 The setup command writes the two Git-ignored `local.py` files. Rerun it after changing the dataset paths.
 
-Download the B224 and L224 initialization weights from the [upstream model repository](https://huggingface.co/xche32/SUTrack). Copy or symlink each weight to the corresponding path in the table.
 
 | Purpose | Expected checkpoint |
 |---|---|
@@ -59,5 +58,4 @@ python tracking/test_cmotb.py lwttrack lwttrack_student --dataset_name cmotb
 Use `lwttrack_teacher` in the same command to evaluate the teacher.
 
 ## Acknowledgements
-
-The base implementation is [SUTrack](https://github.com/chenxin-dlut/SUTrack). See the [MIT license notice](LICENSE.txt).
+See the [MIT license notice](LICENSE.txt).
