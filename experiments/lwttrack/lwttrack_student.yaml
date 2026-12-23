@@ -1,0 +1,16 @@
+BASE: lwttrack_student_base.yaml
+
+MODEL:
+  TEACHER_CFG: experiments/lwttrack/lwttrack_teacher.yaml
+  TEACHER_PRETRAIN: checkpoints/train/lwttrack/lwttrack_teacher/LWTTrack_best.pth.tar
+
+TRAIN:
+  SAVE_BEST:
+    FILENAME: LWTTrack_Student_best.pth.tar
+
+TEST:
+  CHECKPOINT: checkpoints/train/lwttrack/lwttrack_student/LWTTrack_Student_best.pth.tar
+
+SAVE:
+  OUTPUT_DIR: checkpoints/train/lwttrack/lwttrack_student
+  SAVE_NAME: LWTTrack_Student.pth.tar

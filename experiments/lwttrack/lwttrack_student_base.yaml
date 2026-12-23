@@ -1,0 +1,63 @@
+BASE: b224_base.yaml
+
+MODEL:
+  STUDENT_CFG: experiments/lwttrack/b224_base.yaml
+  TEACHER_CFG: experiments/lwttrack/lwttrack_teacher_base.yaml
+  STUDENT_PRETRAIN: checkpoints/train/lwttrack/b224_backbone/LWTTrack_ep0180.pth.tar
+  TEACHER_PRETRAIN: checkpoints/train/lwttrack/lwttrack_teacher_base/LWTTrack_best.pth.tar
+  FCP:
+    ENABLE: False
+  TRIRTP:
+    ENABLE: False
+
+RW_RAD:
+  ENABLE: True
+  TEMPERATURE: 2.0
+  RESPONSE_KD_WEIGHT: 5.0
+  ATTENTION_KD_WEIGHT: 5.0
+  KD_WARMUP_EPOCH: 5
+  FEATURE_LAYERS_STUDENT: [3, 6, 9]
+  FEATURE_LAYERS_TEACHER: [3, 6, 9]
+
+DATA:
+  DATASET: CMOTB
+  MULTI_MODAL_LANGUAGE: False
+  TRAIN:
+    DATASETS_NAME: [CMOTB_train]
+    DATASETS_RATIO: [1]
+  USE_NLP:
+    TNL2K: False
+    CMOTB: False
+
+TRAIN:
+  TYPE: normal
+  PRETRAINED_PATH: null
+  BATCH_SIZE: 28
+  EPOCH: 50
+  LR: 0.0001
+  LR_DROP_EPOCH: 40
+  WEIGHT_DECAY: 0.0001
+  NUM_WORKER: 8
+  AMP: False
+  SAVE_INTERVAL: 10
+  SAVE_LAST_EPOCHS: 1
+  SAVE_BEST:
+    ENABLE: True
+    METRIC: train/Loss/total
+    MODE: min
+    MIN_DELTA: 0.0
+    FILENAME: LWTTrack_Student_best.pth.tar
+  EARLY_STOPPING:
+    ENABLE: True
+    METRIC: train/Loss/total
+    MODE: min
+    MIN_DELTA: 0.0
+    PATIENCE: 5
+
+TEST:
+  EPOCH: 50
+  CHECKPOINT: checkpoints/train/lwttrack/lwttrack_student_base/LWTTrack_Student_best.pth.tar
+
+SAVE:
+  OUTPUT_DIR: checkpoints/train/lwttrack/lwttrack_student_base
+  SAVE_NAME: LWTTrack_Student.pth.tar

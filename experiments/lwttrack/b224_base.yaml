@@ -1,0 +1,3 @@
+BASE: b224_backbone.yaml
+TEST:
+  CHECKPOINT: checkpoints/train/lwttrack/b224_backbone/LWTTrack_ep0180.pth.tar

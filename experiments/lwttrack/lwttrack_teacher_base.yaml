@@ -1,0 +1,69 @@
+BASE: l224_backbone.yaml
+
+DATA:
+  MULTI_MODAL_LANGUAGE: False
+  TRAIN:
+    DATASETS_NAME: [CMOTB_train]
+    DATASETS_RATIO: [1]
+  USE_NLP:
+    TNL2K: False
+    CMOTB: False
+
+MODEL:
+  FCP:
+    ENABLE: True
+    PROMPT_LENGTH: 10
+    FOURIER_RATIO: 0.2
+    FOURIER_MODE: parallel_gated
+    LOCATIONS: [11]
+    CROSS_LAYER: True
+    INIT_SCALE: 0.001
+    DROPOUT: 0.0
+  TRIRTP:
+    ENABLE: True
+    NUM_TOKENS: 4
+    HIDDEN_RATIO: 2.0
+    DROPOUT: 0.0
+    JOINT_STATE_ENABLE: True
+    NUM_STATES: 3
+    STATE_LOSS_WEIGHT: 0.1
+
+TRAIN:
+  TYPE: peft
+  PRETRAINED_PATH: checkpoints/train/lwttrack/l224_backbone/LWTTrack_ep0180.pth.tar
+  BATCH_SIZE: 24
+  LR: 0.0001
+  EPOCH: 20
+  LR_DROP_EPOCH: 16
+  SAVE_INITIAL_EPOCHS: [1, 2]
+  SAVE_INTERVAL: 5
+  SAVE_LAST_EPOCHS: 0
+  SAVE_BEST:
+    ENABLE: True
+    METRIC: train/Loss/total
+    MODE: min
+    MIN_DELTA: 0.0
+    FILENAME: LWTTrack_best.pth.tar
+  EARLY_STOPPING:
+    ENABLE: True
+    METRIC: train/Loss/total
+    MODE: min
+    MIN_DELTA: 0.0
+    PATIENCE: 5
+
+TEST:
+  EPOCH: 20
+  CHECKPOINT: checkpoints/train/lwttrack/lwttrack_teacher_base/LWTTrack_best.pth.tar
+  UPDATE_INTERVALS:
+    DEFAULT: 10
+  UPDATE_THRESHOLD:
+    DEFAULT: 0.50
+  MULTI_MODAL_LANGUAGE:
+    DEFAULT: False
+    CMOTB: False
+  USE_NLP:
+    DEFAULT: False
+    TNL2K: False
+    CMOTB: False
+  TEMPLATE_POOL:
+    ENABLE: False
